@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBN Vector Wavefield QC</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f7;color:#172b3f;font:16px system-ui}
+header{background:#102d42;color:white;padding:28px max(20px,calc((100vw - 1130px)/2))}
+h1{margin:0}header p{margin-bottom:0;color:#bddeec}main{max-width:1170px;margin:auto;padding:20px}
+.workspace{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px}
+section,aside{background:white;border:1px solid #cedde6;border-radius:12px;padding:16px;margin-bottom:16px}
+h2{font-size:1.1rem;margin-top:0}label{display:grid;gap:5px;margin-bottom:14px}
+input,select,button{width:100%;font:inherit}button{padding:8px;border:0;border-radius:6px;background:#126681;color:white;cursor:pointer}
+canvas{width:100%;height:310px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{text-align:left;border-bottom:1px solid #e4edf3;padding:9px 5px}small{color:#466176}
+@media(max-width:750px){.workspace{grid-template-columns:1fr} canvas{height:260px}}
+</style>
+<script defer src="qc.js"></script>
+</head>
+<body>
+<header><h1>OBN Vector Wavefield QC</h1><p>Diagnose four-component receiver errors in a synthetic direct-arrival gather.</p></header>
+<main class="workspace">
+  <aside>
+    <h2>Receiver perturbations</h2>
+    <label>Horizontal rotation <output id="rotation-value"></output><input id="rotation" type="range" min="-90" max="90" value="26"></label>
+    <label>Vertical sensor lag <output id="delay-value"></output><input id="delay" type="range" min="-12" max="12" value="4"></label>
+    <label>Contact resonance <output id="resonance-value"></output><input id="resonance" type="range" min="8" max="65" value="26"></label>
+    <label>Band center <output id="frequency-value"></output><input id="frequency" type="range" min="8" max="55" value="28"></label>
+    <label>Additive noise RMS <output id="noise-value"></output><input id="noise" type="range" min="0" max="25" value="5"></label>
+    <label><span>Reverse vertical polarity</span><input id="polarity" type="checkbox"></label>
+    <label>Shot azimuth<select id="shot"></select></label>
+    <details><summary>Model assumptions</summary><p>Eight known source azimuths, one node, 1 ms sampling, and an isolated acoustic arrival. Pressure supplies the timing reference. Vertical gain uses a damped contact-resonance proxy with no contact phase. Estimates use the entire synthetic gather.</p></details>
+  </aside>
+  <div>
+   <section><h2>Four-component shot record</h2><canvas id="waveforms" role="img" aria-label="Synthetic pressure, vertical, and horizontal traces"></canvas><small>Pressure, Z, X, Y · Shared amplitude scale · Relative arrival time in ms</small></section>
+   <section><h2>Receiver diagnosis</h2><table><thead><tr><th>Evidence</th><th>Estimate</th><th>QC</th></tr></thead><tbody id="diagnostics"></tbody></table></section>
+  </div>
+</main>
+</body>
+</html>
